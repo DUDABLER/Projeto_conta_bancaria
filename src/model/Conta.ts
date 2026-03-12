@@ -1,4 +1,4 @@
-export class Conta {
+export abstract class Conta {
 
     private _numero: number;
     private _agencia: number;
@@ -23,7 +23,7 @@ export class Conta {
     }
 
     public get agencia() {
-        return this.agencia;
+        return this._agencia; //correção do erro do loop infinito
     }
 
     public set agencia(agencia : number) {
@@ -92,8 +92,6 @@ export class Conta {
         console.log("Saldo: R$ " + this._saldo.toFixed(2));
 
     }
-
-
 
 }
     
