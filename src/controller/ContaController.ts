@@ -53,6 +53,49 @@ export class ContaController implements ContaRepository {
             console.log(colors.fg.red, "\nA Conta numero: " + numero + "não foi encontrada!", colors.reset);
         }
     
+    public sacar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            console.log(colors.fg.green, "\nO Saque na Conta numero: " + numero + 
+                " foi realizado com sucesso!", colors.reset);
+
+        }else
+            console.log(colors.fg.red, "\nA Conta numero: " + numero + 
+                " não foi encontrada!", colors.reset);
+        
+    }
+
+    public depositar(numero: number, valor: number): void {
+        let conta = this.buscarNoArray(numero);
+
+        if (conta != null) {
+            conta.depositar(valor);
+            console.log(colors.fg.green, "\nO Depósito na Conta numero: " + numero + 
+                " foi realizado com sucesso!", colors.reset);
+        }else 
+            console.log(colors.fg.red, "\nA Conta numero: " + numero + 
+                " não foi encontrada!", colors.reset);
+        
+    }
+
+    public transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
+        let contaOrigem = this.buscarNoArray(numeroOrigem);
+        let contaDestino = this.buscarNoArray(numeroDestino);
+
+        if (contaOrigem != null && contaDestino != null) {
+            if (contaOrigem.sacar(valor)) {
+                contaDestino.depositar(valor);
+                console.log(colors.fg.green, "\nA Transferência da Conta numero: " + numeroOrigem + 
+                    " para a Conta numero: " + numeroDestino + " foi realizada com sucesso!", 
+                    colors.reset);
+            }
+
+        }else
+            console.log(colors.fg.red, "\nA Conta numero: " + numeroOrigem + 
+                " ou a Conta numero: " + numeroDestino + " não foi encontrada!", colors.reset);
+        
+    }
     // procurarPorNumero(numero: number): void {
     //     throw new Error("Method not implemented.");
     // }
@@ -68,15 +111,15 @@ export class ContaController implements ContaRepository {
     // deletar(numero: number): void {
     //     throw new Error("Method not implemented.");
     // }
-    sacar(numero: number, valor: number): void {
-        throw new Error("Method not implemented.");
-    }
-    depositar(numero: number, valor: number): void {
-        throw new Error("Method not implemented.");
-    }
-    transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
-        throw new Error("Method not implemented.");
-    }
+    // sacar(numero: number, valor: number): void {
+    //     throw new Error("Method not implemented.");
+    // }
+    // depositar(numero: number, valor: number): void {
+    //     throw new Error("Method not implemented.");
+    // }
+    // transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
+    //     throw new Error("Method not implemented.");
+    // }
     public gerarNumero(): number {
         return ++ this.numero;
     }
